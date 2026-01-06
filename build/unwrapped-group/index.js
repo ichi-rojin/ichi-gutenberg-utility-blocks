@@ -366,84 +366,73 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var lodash_times__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! lodash.times */ "./node_modules/lodash.times/index.js");
 /* harmony import */ var lodash_times__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(lodash_times__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _block_json__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./block.json */ "./src/unwrapped-group/block.json");
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @wordpress/blocks */ "@wordpress/blocks");
+/* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__);
 /* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
 /* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_5__);
-/* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @wordpress/blocks */ "@wordpress/blocks");
-/* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_wordpress_blocks__WEBPACK_IMPORTED_MODULE_6__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__);
 
 
 
 
-const {
-  registerBlockType
-} = wp.blocks;
-const {
-  InnerBlocks
-} = wp.editor;
-const el = wp.element.createElement;
 
 
 
 
-registerBlockType(_block_json__WEBPACK_IMPORTED_MODULE_3__.name, {
-  edit: function ({
+
+(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__.registerBlockType)(_block_json__WEBPACK_IMPORTED_MODULE_3__.name, {
+  edit: ({
     attributes,
-    setAttributes,
-    className
-  }) {
+    setAttributes
+  }) => {
     const {
       tagName
     } = attributes;
-    const BlockWrapper = () => {
-      return el(tagName, {
-        className: className
-      }, [el(InnerBlocks, {
-        templateLock: false
-      })]);
-    };
-    const tagNames = ['div', 'section', 'ul', 'ol', 'li'];
-    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(React.Fragment, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_5__.InspectorControls, {
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.PanelBody, {
-          title: 'ブロック設定',
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.BaseControl, {
-            label: 'タグ',
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("div", {
+    const tagNames = ['div', 'section', 'nav', 'ul', 'ol', 'li', 'header', 'footer'];
+
+    // Gutenberg に wrapper を完全委譲
+    const blockProps = (0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_5__.useBlockProps)();
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_wordpress_element__WEBPACK_IMPORTED_MODULE_7__.Fragment, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_5__.InspectorControls, {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_6__.PanelBody, {
+          title: "\u30D6\u30ED\u30C3\u30AF\u8A2D\u5B9A",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_6__.BaseControl, {
+            label: "\u30BF\u30B0",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
               className: "smb-list-icon-selector",
               children: lodash_times__WEBPACK_IMPORTED_MODULE_2___default()(tagNames.length, index => {
-                const onClickTagName = () => {
-                  setAttributes({
-                    tagName: tagNames[index]
-                  });
-                };
-                const isPrimary = tagName === tagNames[index];
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-                  isDefault: !isPrimary,
+                const currentTag = tagNames[index];
+                const isPrimary = tagName === currentTag;
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_6__.Button, {
                   isPrimary: isPrimary,
-                  onClick: onClickTagName,
-                  children: tagNames[index]
-                });
+                  isSecondary: !isPrimary,
+                  onClick: () => setAttributes({
+                    tagName: currentTag
+                  }),
+                  children: currentTag
+                }, currentTag);
               })
             })
           })
         })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(BlockWrapper, {})]
+      }), React.createElement(tagName, blockProps, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_5__.InnerBlocks, {
+        templateLock: false
+      }))]
     });
   },
-  save: function ({
-    attributes,
-    className
-  }) {
+  save: ({
+    attributes
+  }) => {
     const {
       tagName
     } = attributes;
-    return el(tagName, {
-      className: className
-    }, [el(InnerBlocks.Content)]);
+    const blockProps = _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_5__.useBlockProps.save();
+    return React.createElement(tagName, blockProps, /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_5__.InnerBlocks.Content, {}));
   },
   transforms: {
     from: [{
@@ -451,12 +440,14 @@ registerBlockType(_block_json__WEBPACK_IMPORTED_MODULE_3__.name, {
       isMultiBlock: true,
       blocks: ['core/group'],
       __experimentalConvert(blocks) {
-        // グループブロックから変換
         const group = blocks[0];
-        const groupInnerBlocks = group.innerBlocks.map(block => {
-          return (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_6__.createBlock)(block.name, block.attributes, block.innerBlocks);
-        });
-        return (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_6__.createBlock)(_block_json__WEBPACK_IMPORTED_MODULE_3__.name, group.attributes, groupInnerBlocks);
+        const innerBlocks = group.innerBlocks.map(block => (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__.createBlock)(block.name, block.attributes, block.innerBlocks));
+
+        // className は attributes に含まれないので
+        // ここでは気にしなくていい（useBlockProps が処理）
+        return (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_4__.createBlock)(_block_json__WEBPACK_IMPORTED_MODULE_3__.name, {
+          ...group.attributes
+        }, innerBlocks);
       }
     }]
   }
@@ -507,6 +498,17 @@ module.exports = window["wp"]["blocks"];
 
 "use strict";
 module.exports = window["wp"]["components"];
+
+/***/ },
+
+/***/ "@wordpress/element"
+/*!*********************************!*\
+  !*** external ["wp","element"] ***!
+  \*********************************/
+(module) {
+
+"use strict";
+module.exports = window["wp"]["element"];
 
 /***/ },
 

@@ -4,129 +4,124 @@ import './editor.scss';
 import times from 'lodash.times';
 import metadata from './block.json';
 
-const { registerBlockType } = wp.blocks;
-const { InnerBlocks } = wp.editor;
-
-const el = wp.element.createElement;
+import { registerBlockType, createBlock } from '@wordpress/blocks';
 
 import {
-  PanelBody,
-  BaseControl,
-  Button,
-} from '@wordpress/components';
-
-import {
-  InspectorControls,
-  __experimentalBlock as Block,
+	InnerBlocks,
+	InspectorControls,
+	useBlockProps,
 } from '@wordpress/block-editor';
 
-import { createBlock } from '@wordpress/blocks';
+import {
+	PanelBody,
+	BaseControl,
+	Button,
+} from '@wordpress/components';
 
-registerBlockType( metadata.name, {
-  edit: function( {attributes, setAttributes, className} ) {
-	const {
-	  tagName,
-	} = attributes;
+import { Fragment } from '@wordpress/element';
 
-	const BlockWrapper = () => {
-	  return el(
-		tagName,
-		{
-		  className: className
-		},
-		[el(
-		  InnerBlocks,
-		  {
-			templateLock: false
-		  }
-		)]
-	  );
-	}
+registerBlockType(metadata.name, {
+	edit: ({ attributes, setAttributes }) => {
+		const { tagName } = attributes;
 
-	const tagNames = [
-	  'div',
-	  'section',
-	  'ul',
-	  'ol',
-	  'li'
-	];
+		const tagNames = [
+			'div',
+			'section',
+			'nav',
+			'ul',
+			'ol',
+			'li',
+			'header',
+			'footer',
+		];
 
-	return (
-	  <React.Fragment>
-		<InspectorControls>
-		  <PanelBody
-			title={ 'ブロック設定' }
-		  >
-			<BaseControl
-			  label={ 'タグ' }
-			>
-			  <div className="smb-list-icon-selector">
-				{ times( tagNames.length, ( index ) => {
-				  const onClickTagName = () => {
-					setAttributes( {
-					  tagName: tagNames[ index ],
-					} );
-				  };
+		// Gutenberg に wrapper を完全委譲
+		const blockProps = useBlockProps();
 
-				  const isPrimary =
-					tagName === tagNames[ index ];
-				  return (
-					<Button
-					  isDefault={ ! isPrimary }
-					  isPrimary={ isPrimary }
-					  onClick={ onClickTagName }
-					>
-					  { tagNames[ index ] }
-					</Button>
-				  );
-				} ) }
-			  </div>
-			</BaseControl>
+		return (
+			<Fragment>
+				<InspectorControls>
+					<PanelBody title="ブロック設定">
+						<BaseControl label="タグ">
+							<div className="smb-list-icon-selector">
+								{times(tagNames.length, (index) => {
+									const currentTag = tagNames[index];
+									const isPrimary = tagName === currentTag;
 
-		  </PanelBody>
+									return (
+										<Button
+											key={currentTag}
+											isPrimary={isPrimary}
+											isSecondary={!isPrimary}
+											onClick={() =>
+												setAttributes({
+													tagName: currentTag,
+												})
+											}
+										>
+											{currentTag}
+										</Button>
+									);
+								})}
+							</div>
+						</BaseControl>
+					</PanelBody>
+				</InspectorControls>
 
-		</InspectorControls>
-		<BlockWrapper/>
-	  </React.Fragment>
-	);
-  },
-  save: function( {attributes, className} ) {
-	const {
-	  tagName,
-	} = attributes;
-	return el(
-	  tagName,
-	  {
-		className: className
-	  },
-	  [el( InnerBlocks.Content )]
-	);
-  },
-  transforms: {
-	from: [
-	  {
-		type: 'block',
-		isMultiBlock: true,
-		blocks: [ 'core/group' ],
-		__experimentalConvert( blocks ) {
-		  // グループブロックから変換
-		  const group = blocks[0];
+				{/*
+					tagName だけ差し替えて
+					className / style / data-* は全部 Gutenberg 任せ
+				*/}
+				{React.createElement(
+					tagName,
+					blockProps,
+					<InnerBlocks templateLock={false} />
+				)}
+			</Fragment>
+		);
+	},
 
-		  const groupInnerBlocks = group.innerBlocks.map( ( block ) => {
-			return createBlock(
-			  block.name,
-			  block.attributes,
-			  block.innerBlocks
-			);
-		  } );
+	save: ({ attributes }) => {
+		const { tagName } = attributes;
 
-		  return createBlock(
-			metadata.name,
-			group.attributes,
-			groupInnerBlocks
-		  );
-		},
-	  },
-	],
-  },
-} );
+		const blockProps = useBlockProps.save();
+
+		return React.createElement(
+			tagName,
+			blockProps,
+			<InnerBlocks.Content />
+		);
+	},
+
+	transforms: {
+		from: [
+			{
+				type: 'block',
+				isMultiBlock: true,
+				blocks: ['core/group'],
+
+				__experimentalConvert(blocks) {
+					const group = blocks[0];
+
+					const innerBlocks = group.innerBlocks.map((block) =>
+						createBlock(
+							block.name,
+							block.attributes,
+							block.innerBlocks
+						)
+					);
+
+					// className は attributes に含まれないので
+					// ここでは気にしなくていい（useBlockProps が処理）
+					return createBlock(
+						metadata.name,
+						{
+							...group.attributes,
+						},
+						innerBlocks
+					);
+				},
+			},
+		],
+	},
+});
