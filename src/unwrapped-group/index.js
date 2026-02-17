@@ -31,11 +31,15 @@ registerBlockType(metadata.name, {
 			'ul',
 			'ol',
 			'li',
+			'dl',
+			'dt',
+			'dd',
 			'header',
 			'footer',
+			'main',
+			'aside',
 		];
 
-		// Gutenberg に wrapper を完全委譲
 		const blockProps = useBlockProps();
 
 		return (
@@ -68,10 +72,6 @@ registerBlockType(metadata.name, {
 					</PanelBody>
 				</InspectorControls>
 
-				{/*
-					tagName だけ差し替えて
-					className / style / data-* は全部 Gutenberg 任せ
-				*/}
 				{React.createElement(
 					tagName,
 					blockProps,
@@ -111,8 +111,6 @@ registerBlockType(metadata.name, {
 						)
 					);
 
-					// className は attributes に含まれないので
-					// ここでは気にしなくていい（useBlockProps が処理）
 					return createBlock(
 						metadata.name,
 						{
